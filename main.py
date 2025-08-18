@@ -8,12 +8,13 @@ def  welcome():
 
 @app.route('/success/<int:score>')
 def success(score):
-    res=""
+    res = ""
     if score>=50:
         res="PASS"
     else:
         res="FAIL"
-    return render_template('result.html',result=res)
+    exp={'score':score,'res':res} #using a deictonary
+    return render_template('result.html',result=exp)
 @app.route('/failure/<int:score>')
 def failure(score):
     return 'the person has failed and the score is '+str(score)

@@ -1,7 +1,21 @@
 <html>
 <h2>Final Results</h2>
 <body>
-    The output is {{result}}
+
+{% for key,value in result.items() %}
+<table border="2">
+    <tr>
+        <th>
+            {{ key }}
+        </th>
+         <th>
+            {{ value }}
+        </th>
+    </tr>
+    {% endfor %}
+</table>
 <!--here the result is using the jinja2 template-->
+
+
 </body>
 </html>
